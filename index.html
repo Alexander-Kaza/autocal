@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AutoCal day planner</title>
+<meta name="claude:search" content="Website for AutoCal, a day planner app that fits goals around fixed events. It has a sample day to try, app screenshots, and the free and Pro plans. Blue, with links to support and the privacy policy.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AutoCal fits your goals into the free time around your day.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sky top">
+<nav aria-label="Main"><a href="index.html"><img src="img/icon.png" alt="">AutoCal</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+<div class="hero"><div><h1>Your day already has gaps. AutoCal fills them.</h1>
+<p>Say what you want to get done. AutoCal finds the time around your classes, practice and meals.</p>
+<a class="pill" href="#try">Try it on a sample day</a></div>
+<div class="phone"><img src="img/today.jpg" alt="AutoCal's Today screen, with the next goal and the day's plan"></div></div>
+</header>
+<main>
+<section class="band pale" id="try"><div class="in two">
+<div class="txt"><h2>Pick a goal. Watch it find a time.</h2>
+<p>School, practice and dinner stay where they are. Your goals go in the gaps between them.</p>
+<div class="chips" id="chips"></div>
+<p class="note">A sample day. In the app you type your own, like "guitar 20 min".</p></div>
+<ul class="day" id="day" aria-live="polite"></ul>
+</div></section>
+<section class="band"><div class="in two flip">
+<div class="phone crop"><img src="img/focus.jpg" alt="AutoCal's focus timer set to 20 minutes of reading"></div>
+<div class="txt"><h2>Start the timer and stay with it</h2>
+<p>Turn on Lock me in and the timer fills the screen. Leaving takes a five second hold, so you don't quit by accident.</p>
+<p>Play rain or another sound while you work. The time left shows on your Lock Screen, too.</p></div>
+</div></section>
+<section class="band pale"><div class="in two">
+<div class="txt"><h2>Homework from your school's own software</h2>
+<p>Paste your school's calendar link. AutoCal adds your classes and assignments, guesses how long each one takes, and checks for changes.</p>
+<p>It never asks for your school password.</p>
+<h2 style="margin-top:28px">One plan for the family</h2>
+<p>Add dinner once and it shows up for everyone. Give kids goals and rewards, and focus together.</p>
+<p>Family plans are locked with a key that only your family's devices have.</p></div>
+<div class="phone crop"><img src="img/family.jpg" alt="AutoCal's family screen, titled Plan together"></div>
+</div></section>
+<section class="band"><div class="in"><h2>The small things that keep a day on track</h2>
+<div class="list"><div><h3>Due dates</h3><p>Add an essay once. AutoCal splits it over the days until it's due.</p></div><div><h3>Any day</h3><p>Swipe ahead, tap a day and add something to it.</p></div><div><h3>Travel time</h3><p>Keeps time free to get to practice, and tells you when to leave.</p></div><div><h3>Sunday review</h3><p>A look back at your week, with ideas for the next one.</p></div><div><h3>Workouts</h3><p>Finish a run and the goal ticks itself off, if you connect Apple Health.</p></div><div><h3>Widgets and Siri</h3><p>See what's next on your Home Screen, or add a goal by asking.</p></div></div></div></section>
+<section class="band pale"><div class="in"><h2>Free to start</h2>
+<div class="plans"><div><h3>Free</h3><ul><li>3 goals at a time</li><li>Your whole day planned</li><li>Focus timer</li><li>Family plans</li></ul></div>
+<div><h3>AutoCal Pro</h3><ul><li>Unlimited goals</li><li>Homework and classes from your school</li><li>Import your calendar, or scan a photo of your timetable</li><li>Goal timers in the Dynamic Island</li><li>More widgets</li></ul></div></div>
+<p class="note">Pro is a monthly or yearly subscription, or a one-time purchase. For iPhone, iPad, Mac, Apple Watch and Apple TV.</p>
+</div></section>
+<section class="band sky" id="get"><div class="in txt"><h2>No account, no ads, no tracking</h2>
+<p style="color:#fff">Your plan stays on your devices. AutoCal is getting ready for the App Store.</p>
+<a class="pill" href="privacy.html">Read the privacy policy</a></div></section>
+<script>
+{
+const fixed=[["School",480,900],["Soccer practice",1020,1080],["Dinner",1110,1170]];
+const goals=[["Homework",60],["Run",30],["Guitar",20],["Read",20]];
+const on=new Set(["Homework","Guitar"]),end=1290;
+const t=m=>`${(Math.floor(m/60)+11)%12+1}:${String(m%60).padStart(2,"0")} ${m<720?"AM":"PM"}`;
+const len=m=>m<60?m+" min":(m%60?`${Math.floor(m/60)} h ${m%60} min`:m/60+" h");
+const day=document.getElementById("day"),chips=document.getElementById("chips");
+function plan(){
+  const all=fixed.map(([n,a,b])=>({n,a,b}));
+  for(const [n,m] of goals.filter(g=>on.has(g[0]))){
+    let at=915;
+    for(const e of [...all].sort((x,y)=>x.a-y.a)){ if(e.b<=at) continue; if(e.a-at>=m+10) break; at=e.b+10; }
+    if(at+m<=end) all.push({n,a:at,b:at+m,g:1});
+  }
+  all.sort((x,y)=>x.a-y.a);
+  let out="",c=480;
+  for(const e of [...all,{a:end}]){
+    if(e.a-c>=30) out+=`<li class="free"><time>${t(c)}</time><div>${len(e.a-c)} free</div></li>`;
+    if(e.n) out+=`<li class="${e.g?"goal":""}"><time>${t(e.a)}</time><div>${e.n}<span>${len(e.b-e.a)}</span></div></li>`;
+    c=e.b;
+  }
+  day.innerHTML=out;
+}
+chips.innerHTML=goals.map(([n,m])=>`<button type="button" id="goal-${n}" aria-pressed="${on.has(n)}">${n}, ${len(m)}</button>`).join("");
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=b.id.slice(5);on.has(n)?on.delete(n):on.add(n);b.setAttribute("aria-pressed",on.has(n));plan();});
+plan();
+}
+</script>
+</main>
+<footer><div><span>© 2026 AutoCal</span><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></div></footer>
+</body>
+</html>
