@@ -3,21 +3,26 @@
 <head>
 <meta charset="utf-8">
 <title>AutoCal day planner</title>
-<meta name="claude:search" content="Website for AutoCal, a day planner app that fits goals around fixed events. It has a sample day to try, app screenshots, and the free and Pro plans. Blue, with links to support and the privacy policy.">
+<meta name="claude:search" content="Website for AutoCal, a day planner app that fits goals around fixed events. It has tabs with app screens, a sample day to try, the free and Pro plans, and a place to join the beta. Blue glass look, with links to support and the privacy policy.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="AutoCal fits your goals into the free time around your day.">
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="sky top">
-<nav aria-label="Main"><a href="index.html"><img src="img/icon.png" alt="">AutoCal</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+<div class="sky top">
+<header class="glass bar"><nav aria-label="Main"><a href="index.html"><img src="img/icon.png" alt="">AutoCal</a><a href="#look">Look inside</a><a href="#beta">Beta</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav></header>
 <div class="hero"><div><h1>Your day already has gaps. AutoCal fills them.</h1>
 <p>Say what you want to get done. AutoCal finds the time around your classes, practice and meals.</p>
-<a class="pill" href="#try">Try it on a sample day</a></div>
-<div class="phone"><img src="img/today.jpg" alt="AutoCal's Today screen, with the next goal and the day's plan"></div></div>
-</header>
+<div class="row"><a class="pill beta" href="#beta">Join the beta</a><a class="pill glass" href="#try">Try a sample day</a></div></div>
+<div class="phone "><div class="screen"><img src="img/today.jpg" width="598" height="1300" alt="AutoCal's Today screen, with the next goal and the day's plan"><div class="island" aria-hidden="true"><b></b><i>19:42</i></div></div></div></div></div>
 <main>
+<section class="band sky deep" id="look"><div class="in">
+<h2>Look inside</h2>
+<div class="tabs glass" role="tablist" aria-label="Screens"></div>
+<div class="glass look" role="tabpanel" id="panel" tabindex="0"><div class="txt"><h3 id="look-title"></h3><p id="look-text"></p><ul id="look-list"></ul></div>
+<div class="phone " id="look-phone"><div class="screen"><img src="img/today.jpg" width="598" height="1300" alt=""><div class="island" aria-hidden="true"><b></b><i>19:42</i></div></div></div></div>
+</div></section>
 <section class="band pale" id="try"><div class="in two">
 <div class="txt"><h2>Pick a goal. Watch it find a time.</h2>
 <p>School, practice and dinner stay where they are. Your goals go in the gaps between them.</p>
@@ -26,19 +31,10 @@
 <ul class="day" id="day" aria-live="polite"></ul>
 </div></section>
 <section class="band"><div class="in two flip">
-<div class="phone crop"><img src="img/focus.jpg" alt="AutoCal's focus timer set to 20 minutes of reading"></div>
-<div class="txt"><h2>Start the timer and stay with it</h2>
-<p>Turn on Lock me in and the timer fills the screen. Leaving takes a five second hold, so you don't quit by accident.</p>
-<p>Play rain or another sound while you work. The time left shows on your Lock Screen, too.</p></div>
-</div></section>
-<section class="band pale"><div class="in two">
+<ul class="day work"><li><time>Today</time><div>Math, page 42<span>30 min</span></div></li><li><time>Wed</time><div>Science lab report<span>1 h 30 min</span></div></li><li><time>Fri</time><div>History essay<span>2 h</span></div></li></ul>
 <div class="txt"><h2>Homework from your school's own software</h2>
 <p>Paste your school's calendar link. AutoCal adds your classes and assignments, guesses how long each one takes, and checks for changes.</p>
-<p>It never asks for your school password.</p>
-<h2 style="margin-top:28px">One plan for the family</h2>
-<p>Add dinner once and it shows up for everyone. Give kids goals and rewards, and focus together.</p>
-<p>Family plans are locked with a key that only your family's devices have.</p></div>
-<div class="phone crop"><img src="img/family.jpg" alt="AutoCal's family screen, titled Plan together"></div>
+<p>It never asks for your school password.</p><p class="note">Sample homework.</p></div>
 </div></section>
 <section class="band"><div class="in"><h2>The small things that keep a day on track</h2>
 <div class="list"><div><h3>Due dates</h3><p>Add an essay once. AutoCal splits it over the days until it's due.</p></div><div><h3>Any day</h3><p>Swipe ahead, tap a day and add something to it.</p></div><div><h3>Travel time</h3><p>Keeps time free to get to practice, and tells you when to leave.</p></div><div><h3>Sunday review</h3><p>A look back at your week, with ideas for the next one.</p></div><div><h3>Workouts</h3><p>Finish a run and the goal ticks itself off, if you connect Apple Health.</p></div><div><h3>Widgets and Siri</h3><p>See what's next on your Home Screen, or add a goal by asking.</p></div></div></div></section>
@@ -47,11 +43,40 @@
 <div><h3>AutoCal Pro</h3><ul><li>Unlimited goals</li><li>Homework and classes from your school</li><li>Import your calendar, or scan a photo of your timetable</li><li>Goal timers in the Dynamic Island</li><li>More widgets</li></ul></div></div>
 <p class="note">Pro is a monthly or yearly subscription, or a one-time purchase. For iPhone, iPad, Mac, Apple Watch and Apple TV.</p>
 </div></section>
-<section class="band sky" id="get"><div class="in txt"><h2>No account, no ads, no tracking</h2>
-<p style="color:#fff">Your plan stays on your devices. AutoCal is getting ready for the App Store.</p>
-<a class="pill" href="privacy.html">Read the privacy policy</a></div></section>
+<section class="band sky" id="beta"><div class="in two">
+<div class="txt"><h2>Join the beta</h2><p>Try AutoCal before it's on the App Store, and tell us what to fix.</p>
+<a class="pill beta" id="beta-link" href="#beta">Join the beta</a></div>
+<ol class="glass steps"><li>Get TestFlight, Apple's free app for trying new apps.</li><li>Open the beta link on your iPhone or iPad.</li><li>Tap Install. Send feedback right from TestFlight.</li></ol>
+</div></section>
+<!-- PUT YOUR TESTFLIGHT LINK BETWEEN THE QUOTES, like "https://testflight.apple.com/join/AbCd1234" -->
+<script>const testFlightLink = "";</script>
 <script>
 {
+const buttons=document.querySelectorAll(".beta");
+for(const b of buttons){
+  if(testFlightLink.startsWith("https://testflight.apple.com/")) b.href=testFlightLink;
+  else if(b.id){ const soon=document.createElement("span"); soon.className="pill soon"; soon.textContent="Beta coming soon"; b.replaceWith(soon); }
+  else b.textContent="Beta coming soon";
+}
+const looks=[
+["Today","today","Your whole day in one place","The next thing to do is on top, and the rest of the day is below it.",["Swipe ahead to any day","Miss something and it moves to later","Homework and classes fit in by themselves"],"AutoCal's Today screen"],
+["Focus","focus","Start the timer and stay with it","Turn on Lock me in and the timer fills the screen. Leaving takes a five second hold.",["Time left in the Dynamic Island with Pro","Rain, ocean and other sounds","Block distracting apps with Pro"],"AutoCal's focus timer set to 20 minutes of reading"],
+["Family","family","One plan for the family","Add dinner once and it shows up for everyone. Give kids goals and rewards, and focus together.",["Join with a code or a text","Kids can tick off goals without a device","Locked with a key only your family has"],"AutoCal's family screen, titled Plan together"]];
+const tabs=document.querySelector(".tabs"),$=id=>document.getElementById(id);
+tabs.innerHTML=looks.map((l,i)=>`<button type="button" role="tab" id="tab-${i}" aria-controls="panel">${l[0]}</button>`).join("");
+function look(i,focus){
+  const [,img,title,text,list,alt]=looks[i];
+  [...tabs.children].forEach((b,n)=>{b.setAttribute("aria-selected",n===i);b.tabIndex=n===i?0:-1;});
+  $("panel").setAttribute("aria-labelledby","tab-"+i);
+  $("look-title").textContent=title;$("look-text").textContent=text;
+  $("look-list").innerHTML=list.map(x=>`<li>${x}</li>`).join("");
+  const phone=$("look-phone"),pic=phone.querySelector("img");
+  pic.src=`img/${img}.jpg`;pic.alt=alt;phone.classList.toggle("live",img==="focus");
+  if(focus) tabs.children[i].focus();
+}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)look(+b.id.slice(4));});
+tabs.addEventListener("keydown",e=>{const now=[...tabs.children].indexOf(document.activeElement),step={ArrowRight:1,ArrowLeft:-1}[e.key];if(step&&now>=0){e.preventDefault();look((now+step+looks.length)%looks.length,true);}});
+look(0);
 const fixed=[["School",480,900],["Soccer practice",1020,1080],["Dinner",1110,1170]];
 const goals=[["Homework",60],["Run",30],["Guitar",20],["Read",20]];
 const on=new Set(["Homework","Guitar"]),end=1290;
