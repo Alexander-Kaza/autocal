@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="AutoCal fits your goals into the free time around your day.">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <div class="sky top">
@@ -30,13 +30,13 @@
 <p class="note">A sample day. In the app you type your own, like "guitar 20 min".</p></div>
 <ul class="day" id="day" aria-live="polite"></ul>
 </div></section>
-<section class="band"><div class="in two flip">
+<section class="band pale"><div class="in two flip">
 <ul class="day work"><li><time>Today</time><div>Math, page 42<span>30 min</span></div></li><li><time>Wed</time><div>Science lab report<span>1 h 30 min</span></div></li><li><time>Fri</time><div>History essay<span>2 h</span></div></li></ul>
 <div class="txt"><h2>Homework from your school's own software</h2>
 <p>Paste your school's calendar link. AutoCal adds your classes and assignments, guesses how long each one takes, and checks for changes.</p>
 <p>It never asks for your school password.</p><p class="note">Sample homework.</p></div>
 </div></section>
-<section class="band"><div class="in"><h2>The small things that keep a day on track</h2>
+<section class="band pale"><div class="in"><h2>The small things that keep a day on track</h2>
 <div class="list"><div><h3>Due dates</h3><p>Add an essay once. AutoCal splits it over the days until it's due.</p></div><div><h3>Any day</h3><p>Swipe ahead, tap a day and add something to it.</p></div><div><h3>Travel time</h3><p>Keeps time free to get to practice, and tells you when to leave.</p></div><div><h3>Sunday review</h3><p>A look back at your week, with ideas for the next one.</p></div><div><h3>Workouts</h3><p>Finish a run and the goal ticks itself off, if you connect Apple Health.</p></div><div><h3>Widgets and Siri</h3><p>See what's next on your Home Screen, or add a goal by asking.</p></div></div></div></section>
 <section class="band pale"><div class="in"><h2>Free to start</h2>
 <div class="plans"><div><h3>Free</h3><ul><li>3 goals at a time</li><li>Your whole day planned</li><li>Focus timer</li><li>Family plans</li></ul></div>
@@ -64,18 +64,28 @@ const looks=[
 ["Family","family","One plan for the family","Add dinner once and it shows up for everyone. Give kids goals and rewards, and focus together.",["Join with a code or a text","Kids can tick off goals without a device","Locked with a key only your family has"],"AutoCal's family screen, titled Plan together"]];
 const tabs=document.querySelector(".tabs"),$=id=>document.getElementById(id);
 tabs.innerHTML=looks.map((l,i)=>`<button type="button" role="tab" id="tab-${i}" aria-controls="panel">${l[0]}</button>`).join("");
+const drop=document.createElement("div");drop.className="drop";drop.setAttribute("aria-hidden","true");tabs.prepend(drop);
+const tabList=[...tabs.querySelectorAll("button")];
+let shown=0;
+function moveDrop(){const b=tabList[shown];drop.style.setProperty("--dx",b.offsetLeft+"px");drop.style.setProperty("--dw",b.offsetWidth+"px");}
+const sized=new ResizeObserver(moveDrop);sized.observe(tabs);
+drop.addEventListener("animationend",()=>drop.classList.remove("move"));
 function look(i,focus){
+  if(i!==shown) drop.classList.add("move");
+  shown=i;moveDrop();
   const [,img,title,text,list,alt]=looks[i];
-  [...tabs.children].forEach((b,n)=>{b.setAttribute("aria-selected",n===i);b.tabIndex=n===i?0:-1;});
+  tabList.forEach((b,n)=>{b.setAttribute("aria-selected",n===i);b.tabIndex=n===i?0:-1;});
   $("panel").setAttribute("aria-labelledby","tab-"+i);
   $("look-title").textContent=title;$("look-text").textContent=text;
   $("look-list").innerHTML=list.map(x=>`<li>${x}</li>`).join("");
   const phone=$("look-phone"),pic=phone.querySelector("img");
   pic.src=`img/${img}.jpg`;pic.alt=alt;phone.classList.toggle("live",img==="focus");
-  if(focus) tabs.children[i].focus();
+  if(focus) tabList[i].focus();
 }
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)look(+b.id.slice(4));});
-tabs.addEventListener("keydown",e=>{const now=[...tabs.children].indexOf(document.activeElement),step={ArrowRight:1,ArrowLeft:-1}[e.key];if(step&&now>=0){e.preventDefault();look((now+step+looks.length)%looks.length,true);}});
+tabs.addEventListener("keydown",e=>{const now=tabList.indexOf(document.activeElement),step={ArrowRight:1,ArrowLeft:-1}[e.key];if(step&&now>=0){e.preventDefault();look((now+step+looks.length)%looks.length,true);}});
+// Slide a finger or the mouse along the tabs and the drop follows.
+tabs.addEventListener("pointermove",e=>{if(!e.buttons)return;const n=tabList.findIndex(b=>{const r=b.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right;});if(n>=0&&n!==shown)look(n);});
 look(0);
 const fixed=[["School",480,900],["Soccer practice",1020,1080],["Dinner",1110,1170]];
 const goals=[["Homework",60],["Run",30],["Guitar",20],["Read",20]];
