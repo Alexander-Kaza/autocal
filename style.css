@@ -63,6 +63,19 @@ button[aria-pressed=true]{background:#0066d6;border-color:#0066d6;color:#fff}
 .plans>div{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px}
 .plans>div:last-child{background:linear-gradient(140deg,#0a84ff,#0057c2);color:#fff;border:0}
 .plans ul{margin:14px 0 0;padding-left:20px;display:grid;gap:8px}
+.free5{margin-top:14px;padding:12px 16px;border-radius:18px;background:#ffffff24;border:1px solid #ffffff59}.free5 b{display:block;font-size:19px}
+/* The Kids widget, with the same colours as in the app. */
+.widget{width:min(330px,100%);aspect-ratio:1;margin:auto;padding:24px;border-radius:48px;color:#fff;background:linear-gradient(135deg,#14305c,#070b14);box-shadow:inset 1px 1px 1px #ffffff66,0 24px 60px #02153f59;display:flex;flex-direction:column;gap:12px}
+.widget button{color:#fff;border:0;background:linear-gradient(#0a84ff,#0066d6);min-height:58px;flex:1;font-size:19px;font-weight:700}
+.widget .quiet{background:#ffffff2e}.widget .small{flex:0 0 62px;padding:0}
+.widget .back{flex:none;background:none;min-height:44px;padding:0;font-size:18px}
+.wtop{display:flex;justify-content:space-between;align-items:center}.wtop span,.wgoal span{color:#ffffffc7}
+.wgoal{flex:1;display:flex;align-items:center;gap:16px}.wgoal b{font-size:54px;line-height:1}
+.wgoal strong,.wgoal span{display:block}.wgoal strong{font-size:23px;line-height:1.15}.wgoal i{line-height:1.2;font-style:normal;font-weight:700;font-size:34px;color:#fff;font-variant-numeric:tabular-nums}
+.wrow{display:flex;gap:10px}
+.faces{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.widget .faces button{background:#ffffff1f;border-radius:28px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.faces b{font-size:56px;line-height:1.1}.faces small{font-weight:400;font-size:15px;color:#ffffffc7}
 .note{font-size:15px;color:var(--soft);margin-top:18px}
 .read{max-width:760px;margin:auto;display:grid;gap:30px}.read section{display:grid;gap:8px}
 .page{padding:clamp(20px,4vw,44px) 0 clamp(36px,5vw,60px);max-width:760px;margin:auto;display:grid;gap:12px}

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="AutoCal fits your goals into the free time around your day.">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div class="sky top">
@@ -36,12 +36,18 @@
 <p>Paste your school's calendar link. AutoCal adds your classes and assignments, guesses how long each one takes, and checks for changes.</p>
 <p>It never asks for your school password.</p><p class="note">Sample homework.</p></div>
 </div></section>
+<section class="band pale" id="kids"><div class="in two">
+<div class="txt"><h2>Kids don't need a phone</h2>
+<p>Put the Kids widget on an iPhone, an iPad or Apple HomeView. Kids tap their face, start a goal, watch the time and tick it off.</p>
+<p>They never have to open the app, and a wrong tap is easy to undo.</p><p class="note">Go on, tap it. This one is a sample.</p></div>
+<div class="widget" id="widget" role="group" aria-label="Sample Kids widget"></div>
+</div></section>
 <section class="band pale"><div class="in"><h2>The small things that keep a day on track</h2>
-<div class="list"><div><h3>Due dates</h3><p>Add an essay once. AutoCal splits it over the days until it's due.</p></div><div><h3>Any day</h3><p>Swipe ahead, tap a day and add something to it.</p></div><div><h3>Travel time</h3><p>Keeps time free to get to practice, and tells you when to leave.</p></div><div><h3>Sunday review</h3><p>A look back at your week, with ideas for the next one.</p></div><div><h3>Workouts</h3><p>Finish a run and the goal ticks itself off, if you connect Apple Health.</p></div><div><h3>Widgets and Siri</h3><p>See what's next on your Home Screen, or add a goal by asking.</p></div></div></div></section>
+<div class="list"><div><h3>Due dates</h3><p>Add an essay once. AutoCal splits it over the days until it's due.</p></div><div><h3>Any day</h3><p>Swipe ahead, tap a day and add something to it.</p></div><div><h3>Travel time</h3><p>Keeps time free to get to practice, and tells you when to leave.</p></div><div><h3>Sunday review</h3><p>A look back at your week, with ideas for the next one.</p></div><div><h3>Workouts</h3><p>Finish a run and the goal ticks itself off, if you connect Apple Health.</p></div><div><h3>Widgets and Siri</h3><p>See what's next on your Home Screen, or start a goal by asking Siri.</p></div></div></div></section>
 <section class="band pale"><div class="in"><h2>Free to start</h2>
 <div class="plans"><div><h3>Free</h3><ul><li>3 goals at a time</li><li>Your whole day planned</li><li>Focus timer</li><li>Family plans</li></ul></div>
-<div><h3>AutoCal Pro</h3><ul><li>Unlimited goals</li><li>Homework and classes from your school</li><li>Import your calendar, or scan a photo of your timetable</li><li>Goal timers in the Dynamic Island</li><li>More widgets</li></ul></div></div>
-<p class="note">Pro is a monthly or yearly subscription, or a one-time purchase. For iPhone, iPad, Mac, Apple Watch and Apple TV.</p>
+<div><h3>AutoCal Pro</h3><p class="free5"><b>Free for 5 days</b> No payment, and it ends by itself.</p><ul><li>Unlimited goals</li><li>Homework and classes from your school</li><li>Import your calendar, or scan a photo of your timetable</li><li>Goal timers in the Dynamic Island</li><li>More widgets</li></ul></div></div>
+<p class="note">After the free days, Pro is a monthly or yearly subscription, or a one-time purchase. For iPhone, iPad, Mac, Apple Watch and Apple TV.</p>
 </div></section>
 <section class="band sky" id="beta"><div class="in two">
 <div class="txt"><h2>Join the beta</h2><p>Try AutoCal before it's on the App Store, and tell us what to fix.</p>
@@ -112,6 +118,47 @@ function plan(){
 chips.innerHTML=goals.map(([n,m])=>`<button type="button" id="goal-${n}" aria-pressed="${on.has(n)}">${n}, ${len(m)}</button>`).join("");
 chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=b.id.slice(5);on.has(n)?on.delete(n):on.add(n);b.setAttribute("aria-pressed",on.has(n));plan();});
 plan();
+// The Kids widget. Every button says what to do, and then the widget is drawn again, like in the app.
+const kids=[
+{name:"Mia",face:"🦄",at:0,goals:[["Read","📚",20],["Piano","🎹",30],["Tidy up","🧹",10]]},
+{name:"Leo",face:"🦖",at:0,goals:[["Homework","✏️",45],["Walk the dog","🐕",20]]}];
+let kid=null;
+const box=document.getElementById("widget");
+const clock=k=>{const s=Math.max(0,Math.ceil((k.end-Date.now())/1000));return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;};
+const left=k=>k.goals.filter(g=>!g.done),count=k=>`${k.goals.length-left(k).length}/${k.goals.length}`;
+const btn=(act,text,cls="",label="")=>`<button type="button" data-act="${act}" class="${cls}"${label?` aria-label="${label}"`:""}>${text}</button>`;
+function draw(){
+  if(!kid){
+    box.innerHTML=`<div class="faces">${kids.map((k,i)=>`<button type="button" data-act="open" data-kid="${i}"><b>${k.face}</b>${k.name}<small>${k.end?"Timer on":left(k).length?count(k)+" done":"All done"}</small></button>`).join("")}</div>`;
+    return;
+  }
+  const open=left(kid),g=kid.cheer||open[kid.at%open.length];
+  const top=`<div class="wtop">${btn("back",`‹ ${kid.face} ${kid.name}`,"back","Back to everyone")}<span>${count(kid)}</span></div>`;
+  const card=(icon,title,detail)=>`<div class="wgoal"><b>${icon}</b><div><strong>${title}</strong><span>${detail}</span></div></div>`;
+  if(kid.cheer) box.innerHTML=top+card("🎉","Nice work!",g[0])+`<div class="wrow">${btn("undo","Undo","quiet")}${btn("ok","OK")}</div>`;
+  else if(!g) box.innerHTML=top+card("🎉","All done","Enjoy your day.")+`<div class="wrow">${btn("again","Start over","quiet")}</div>`;
+  else if(kid.end) box.innerHTML=top+card(g[1],g[0],`<i id="clock">${clock(kid)}</i>`)+`<div class="wrow">${btn("done","✓ Done")}${btn("stop","✕","quiet small","Stop the timer")}</div>`;
+  else box.innerHTML=top+card(g[1],g[0],g[2]+" min")+`<div class="wrow">${btn("start","Start")}${btn("done","✓","quiet small","Done")}${open.length>1?btn("next","›","quiet small","Next goal"):""}</div>`;
+}
+box.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const open=kid?left(kid):[],g=open[kid?kid.at%open.length:0];
+  switch(b.dataset.act){
+    case "open": kid=kids[b.dataset.kid];break;
+    case "back": kid.cheer=null;kid=null;break;
+    case "next": kid.at=(kid.at+1)%open.length;break;
+    case "start": kid.end=Date.now()+g[2]*60000;break;
+    case "stop": kid.end=null;break;
+    case "done": g.done=true;kid.end=null;kid.cheer=g;break;
+    case "undo": kid.cheer.done=false;kid.at=left(kid).indexOf(kid.cheer);kid.cheer=null;break;
+    case "ok": kid.cheer=null;kid.at=0;break;
+    case "again": kid.goals.forEach(x=>x.done=false);kid.at=0;break;
+  }
+  draw();
+  box.querySelector(".wrow button,.faces button").focus({preventScroll:true});
+});
+setInterval(()=>{const c=document.getElementById("clock");if(c)c.textContent=clock(kid);},500);
+draw();
 }
 </script>
 </main>
